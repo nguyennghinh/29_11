@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc Mừng Sinh Nhật!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box; /* Ngăn lỗi tràn padding/margin */
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fffacd, #ffb6c1); /* Gradient vàng-hồng */
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.4); /* Overlay trắng mờ */
+      z-index: -1;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #ff69b4;
+      animation: fadeIn 2s ease-in;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .gift-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gift-box img {
+      width: 200px;
+      height: 200px;
+      transition: transform 0.5s, opacity 0.5s;
+      object-fit: contain; /* Đảm bảo hình hộp quà không méo */
+    }
+    .gift-box.open {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.5);
+      pointer-events: none;
+    }
+    .gift-instruction {
+      font-size: 1.7rem; /* 27.2px */
+      color: #ff69b4;
+      font-weight: 600;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column; /* Xếp dọc để mũi tên ở trên văn bản */
+      align-items: center;
+      gap: 8px;
+      animation: fadeIn 1s ease-in;
+      transition: opacity 0.5s;
+    }
+    .gift-instruction svg {
+      width: 30px; /* Tăng kích thước để mũi tên nổi bật hơn */
+      height: 30px;
+      fill: #ff69b4;
+      animation: blink 1s infinite ease-in-out; /* Giữ hiệu ứng nhấp nháy */
+    }
+    .gift-box.open .gift-instruction {
+      opacity: 0;
+    }
+    .gift-box.open .gift-instruction svg {
+      animation: none; /* Dừng nhấp nháy khi mở */
+    }
+    .content-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      max-width: 600px;
+      width: 100%;
+      background: linear-gradient(135deg, #fffacd, #ffb6c1);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease-in forwards;
+    }
+    .content-container.show {
+      display: flex;
+    }
+    .media-container {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border: 5px solid #ffd700;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    #message {
+      font-size: 1.2rem;
+      background: rgba(255, 255, 255, 0.8);
+      color: #333;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 100%;
+      margin-bottom: 20px;
+      text-align: center;
+      animation: fadeIn 1s ease-in;
+    }
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .friend-btn {
+      background: #87ceeb;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      font-size: 1rem;
+    }
+    .friend-btn:hover {
+      transform: scale(1.05);
+      background: #00b7eb;
+    }
+    .hidden {
+      display: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    /* Media queries tối ưu cho iPhone */
+    @media (max-width: 414px) { /* iPhone 12/13/14 */
+      h1 { font-size: 2rem; }
+      .media-container { max-width: 250px; }
+      .gift-box img { width: 150px; height: 150px; }
+      .friend-btn { padding: 8px 12px; font-size: 0.9rem; flex: 1 1 45%; }
+      .gift-instruction { font-size: 1.4rem; }
+      .gift-instruction svg { width: 24px; height: 24px; }
+    }
+    @media (max-width: 375px) { /* iPhone SE, iPhone 12 Mini */
+      h1 { font-size: 1.8rem; }
+      .media-container { max-width: 220px; }
+      .gift-box img { width: 120px; height: 120px; }
+      .friend-btn { padding: 6px 10px; font-size: 0.8rem; flex: 1 1 100%; }
+      #message { font-size: 1rem; padding: 10px; }
+      .gift-instruction { font-size: 1.2rem; }
+      .gift-instruction svg { width: 20px; height: 20px; }
+    }
+    @media (max-width: 360px) { /* Một số Android hoặc iPhone cũ */
+      h1 { font-size: 1.6rem; }
+      .media-container { max-width: 200px; }
+      .gift-box img { width: 100px; height: 100px; }
+      .friend-btn { padding: 6px 8px; font-size: 0.75rem; }
+      .gift-instruction { font-size: 1.1rem; }
+      .gift-instruction svg { width: 18px; height: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gift-box" id="gift-box">
+    <img src="unnamed.png" alt="Hộp quà sinh nhật">
+    <div class="gift-instruction">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 4l-8 8h6v8h4v-8h6l-8-8z"/>
+      </svg>
+      Thúi bấm vào đây nè ^_^
+    </div>
+  </div>
+  <h1 id="title" style="display: none;">Hép Bi Bớt Đây Mai Lớp :3 </h1>
+  <div class="content-container" id="content">
+    <div class="media-container" id="media">
+      <img src="images/friend1.jpg" alt="Hình ảnh từ Minh" id="default-image">
+    </div>
+    <div id="message">sdada</div>
+    <div class="button-container">
+      <button id="btn-minh" class="friend-btn hidden" onclick="showImage('images/friend1.jpg', 'Thúi ơi thúi à, hôm ni lòa 29-9 nè lòa ngày đặc biệt của thúi á hehe. Chúc thúi ngày sinh nhật dui dẻ nha', 'minh')">Đọc xong thì thúi bấm ở đây nha</button>
+      <button id="btn-lan" class="friend-btn hidden" onclick="showImage('14ab97dc-98eb-4d30-9b4f-e2d5996eb52c.gif', 'Tuổi mới thúi có cực cực kỳ nhiều điều tích cực nè như là gia đình luôn hạnh phúc, công việc với học tập thì luôn phát triển, đặc biệt là luôn khỏe mạnh hehe,... Lúa chung lòa a chúc Thúi tất cả á ^^', 'lan')">Đọc xong thì thúi bấm ở đây nha</button>
+      <button id="btn-hung" class="friend-btn hidden" onclick="showImage('8eb1a103-6d30-40de-8b05-4a2b6379c0e3.gif', 'Mà tuổi mới là phải yêu anh nhiều hơn tuổi cũ đóa nghennn kkkk', 'hung')">Đọc xong thì thúi bấm ở đây nha</button>
+      <button id="btn-an" class="friend-btn hidden" onclick="showImage('32aa3ab4-2f89-4422-96d9-873f741fc16e.gif', 'Anh yêu Thúi siu siu siu nhiều luônnnnnnnn', 'an')">Đọc xong thì thúi bấm ở đây nha</button>
+      <button id="btn-binh" class="friend-btn hidden" onclick="showImage('ccde67bd-5e29-4c21-a29d-6fb4522eea89.gif', 'Anh làm cái này hơi vội nên hông được chỉnh chu lắm, mún lồm thúi dui trong ngày sinh nhật thâu hehehe', 'binh')">Đọc xong thì thúi bấm ở đây nha</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    const giftBox = document.getElementById('gift-box');
+    const content = document.getElementById('content');
+    const title = document.getElementById('title');
+    const media = document.getElementById('media');
+    const btnMinh = document.getElementById('btn-minh');
+    const btnLan = document.getElementById('btn-lan');
+    const btnHung = document.getElementById('btn-hung');
+    const btnAn = document.getElementById('btn-an');
+    const btnBinh = document.getElementById('btn-binh');
+
+    giftBox.addEventListener('click', () => {
+      giftBox.classList.add('open');
+      setTimeout(() => {
+        giftBox.style.display = 'none';
+        title.style.display = 'block';
+        content.classList.add('show');
+        showImage('0ad79e9a-7cf6-4947-9899-e91b051b9e8e.gif', 'Thúi ơi thúi à, hôm ni lòa 29-9 nè lòa ngày đặc biệt của thúi á hehe. Chúc thúi ngày sinh nhật dui dẻ nha', 'minh');
+        confetti({
+          particleCount: 150,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      }, 500);
+    });
+
+    function showImage(imageSrc, message, state) {
+      const messageDiv = document.getElementById('message');
+      media.innerHTML = `<img src="${imageSrc}" alt="Hình ảnh lời chúc">`;
+      messageDiv.textContent = message;
+
+      btnMinh.classList.add('hidden');
+      btnLan.classList.add('hidden');
+      btnHung.classList.add('hidden');
+      btnAn.classList.add('hidden');
+      btnBinh.classList.add('hidden');
+
+      if (state === 'minh') {
+        btnLan.classList.remove('hidden');
+      } else if (state === 'lan') {
+        btnHung.classList.remove('hidden');
+      } else if (state === 'hung') {
+        btnAn.classList.remove('hidden');
+      } else if (state === 'an') {
+        btnBinh.classList.remove('hidden');
+      }
+      confetti({
+        particleCount: 50,
+        spread: 60
+      });
+    }
+  </script>
+</body>
+</html>
